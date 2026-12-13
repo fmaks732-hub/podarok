@@ -1,0 +1,13 @@
+name: ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: unzip -q *.zip
+      - run: sh Gift/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ipa
+          path: Gift/Gift.ipa
